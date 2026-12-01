@@ -15,40 +15,40 @@
 <header class="site-header">
   <a class="brand" href="#top"><span class="brand-mark">P</span><span>PairAir-Bench</span></a>
   <nav aria-label="Main navigation">
-    <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#method">Method</a><a href="#results">Results</a><a href="#resources">Resources</a>
+    <a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#resources">Resources</a>
   </nav>
 </header>
 <main id="top">
   <section class="hero">
-    <div class="eyebrow">VISION-BASED ENVIRONMENTAL MONITORING · DATASET &amp; BENCHMARK</div>
     <h1>A Dual-Location Paired Image Dataset for <span>Cross-Scene Generalizable Air Quality Estimation</span></h1>
     <div class="authors">
-      <span>Ankit Kumar Keshri<sup>*</sup></span><span>Dilip Parmar<sup>*</sup></span><span>Sachchida Nand Tripathi</span><span>Tushar Sandhan</span>
+      <span>Ankit Kumar Keshri</span><span>Dilip Parmar</span><span>Sachchida Nand Tripathi</span><span>Tushar Sandhan</span>
     </div>
     <p class="affiliation">Indian Institute of Technology Kanpur (IIT Kanpur)</p>
-    <p class="equal-note"><sup>*</sup> Equal contribution</p>
     <div class="hero-actions">
-      <a class="button primary" href="assets/PairAir_Camera_Ready.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
-      <a class="button" href="#dataset">Explore the dataset</a>
-      <a class="button" href="#results">View benchmark results</a>
+      <a class="button primary" href="assets/PairAir_Camera_Ready.pdf" target="_blank" rel="noopener">Paper</a>
+      <a class="button" href="#dataset">Dataset</a>
     </div>
     <figure class="hero-figure">
-      <img src="assets/figure1-overview.png" alt="Conceptual overview of PairAir-Bench, showing two distinct locations and a visual air-quality estimation framework">
+      <div class="hero-pair">
+        <img src="assets/location-a.jpg" alt="Location A (MT area) outdoor CCTV view">
+        <img src="assets/location-b.jpg" alt="Location B (Nursery) outdoor CCTV view">
+      </div>
       <figcaption>PairAir-Bench combines observations from distinct campus environments to study visual air-quality estimation across locations.</figcaption>
     </figure>
   </section>
 
   <section class="section" id="overview">
     <div class="section-heading"><span class="section-number">01</span><h2>Overview</h2></div>
-    <p class="lead">Can corresponding outdoor images help estimate changes in air quality without relying on a scene-specific background?</p>
-    <p>Image-based air-quality estimation offers a scalable complement to stationary monitors, but models trained on a single fixed camera can learn background geometry and other location-specific cues. <strong>PairAir-Bench</strong> is a dual-location CCTV image dataset paired with synchronized air-quality measurements. The accompanying study investigates temporal visual differencing and a patch-attention model to estimate changes in particulate matter and AQI, including evaluation on an unseen location.</p>
+    <p class="lead">Estimating variations in air quality from paired outdoor imagery without overfitting to scene-specific backgrounds.</p>
+    <p class="overview-body">Vision-based air-quality estimation complements sparse stationary monitoring networks, yet models trained on a single fixed camera often exploit static background geometry and location-specific cues. To address this limitation, we introduce <strong>PairAir-Bench</strong>, a dual-location outdoor CCTV dataset paired with synchronized air-quality and meteorological measurements. Using time-matched image pairs collected across two contrasting campus environments, we investigate temporal visual differencing and patch-attention aggregation to estimate variations in PM<sub>2.5</sub>, PM<sub>10</sub>, and AQI. Crucially, the benchmark evaluates cross-location generalization on an unseen camera site rather than relying solely on in-scene accuracy.</p>
     <div class="stat-grid">
       <article class="stat-card"><strong>17,376</strong><span>Images across two locations</span></article>
+      <article class="stat-card"><strong>7 AM – 7 PM</strong><span>Daily data collection</span></article>
       <article class="stat-card"><strong>181 days</strong><span>Consecutive collection period</span></article>
       <article class="stat-card"><strong>15 min</strong><span>Sampling interval</span></article>
-      <article class="stat-card"><strong>4.4M+</strong><span>Spatial patches before filtering</span></article>
     </div>
-    <div class="callout"><strong>Research focus</strong><p>Measure how well paired visual changes transfer between structurally different scenes—not just how accurately a model fits images from a familiar camera.</p></div>
+    <div class="callout"><strong>Research focus</strong><p>Quantify how reliably paired visual variations transfer across structurally distinct scenes, moving beyond in-domain accuracy on a single familiar camera.</p></div>
   </section>
 
   <section class="section tinted" id="dataset">
@@ -58,10 +58,86 @@
       <article class="info-card"><span class="mini-label">LOCATION A</span><h3>MT area</h3><p>A built-up, traffic-influenced campus environment with fixed outdoor camera coverage.</p></article>
       <article class="info-card"><span class="mini-label">LOCATION B</span><h3>Nursery</h3><p>An open, vegetation-rich environment that provides a structurally different scene for cross-location evaluation.</p></article>
     </div>
+
     <figure class="wide-figure">
-      <img src="assets/figure2-scenes.png" alt="Representative PairAir-Bench frames from MT and Nursery locations in the morning, midday, and evening">
-      <figcaption>Representative scenes from the MT and Nursery locations at different times of day. Image shown from Figure 2 of the paper.</figcaption>
+      <div class="media-showcase">
+        <div class="location-media">
+          <div class="location-media-header">
+            <span class="mini-label">LOCATION A · MT AREA</span>
+            <h4>Representative Images &amp; Videos</h4>
+          </div>
+          <p class="media-row-title">Images</p>
+          <div class="media-grid">
+            <div class="media-item">
+              <img src="assets/mt-morning.jpg" alt="MT area morning frame">
+              <span>Morning</span>
+            </div>
+            <div class="media-item">
+              <img src="assets/mt-midday.jpg" alt="MT area midday frame">
+              <span>Midday</span>
+            </div>
+            <div class="media-item">
+              <img src="assets/mt-evening.jpg" alt="MT area evening frame">
+              <span>Evening</span>
+            </div>
+          </div>
+          <p class="media-row-title">Videos</p>
+          <div class="media-grid">
+            <div class="media-item">
+              <video src="assets/mt-morning.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Morning</span>
+            </div>
+            <div class="media-item">
+              <video src="assets/mt-midday.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Midday</span>
+            </div>
+            <div class="media-item">
+              <video src="assets/mt-evening.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Evening</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="location-media">
+          <div class="location-media-header">
+            <span class="mini-label">LOCATION B · NURSERY</span>
+            <h4>Representative Images &amp; Videos</h4>
+          </div>
+          <p class="media-row-title">Images</p>
+          <div class="media-grid">
+            <div class="media-item">
+              <img src="assets/nursery-morning.jpg" alt="Nursery morning frame">
+              <span>Morning</span>
+            </div>
+            <div class="media-item">
+              <img src="assets/nursery-midday.jpg" alt="Nursery midday frame">
+              <span>Midday</span>
+            </div>
+            <div class="media-item">
+              <img src="assets/nursery-evening.jpg" alt="Nursery evening frame">
+              <span>Evening</span>
+            </div>
+          </div>
+          <p class="media-row-title">Videos</p>
+          <div class="media-grid">
+            <div class="media-item">
+              <video src="assets/nursery-morning.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Morning</span>
+            </div>
+            <div class="media-item">
+              <video src="assets/nursery-midday.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Midday</span>
+            </div>
+            <div class="media-item">
+              <video src="assets/nursery-evening.mp4" controls muted loop playsinline preload="metadata"></video>
+              <span>Evening</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Representative frames and CCTV video clips from the MT area and Nursery locations in the morning, midday, and evening.</figcaption>
     </figure>
+
     <div class="dataset-details">
       <div><span>Image resolution</span><strong>2560 × 1440</strong></div>
       <div><span>Locations</span><strong>2 fixed CCTV sites</strong></div>
@@ -75,50 +151,8 @@
     <p class="small-copy">Images are captured every 15 minutes from 07:00 to 18:45. Sensor readings are aligned to image timestamps; when an exact reading is unavailable, the paper describes using the closest reading within five minutes. The collection is described as ongoing in the paper.</p>
   </section>
 
-  <section class="section" id="method">
-    <div class="section-heading"><span class="section-number">03</span><h2>Method</h2></div>
-    <p class="lead">Pair corresponding views, encode controlled color responses, and predict the difference in air-quality measurements.</p>
-    <div class="pipeline">
-      <article class="pipeline-step"><span>01</span><h3>Correspond</h3><p>Match observations from the same camera and time of day on different dates.</p></article>
-      <div class="pipeline-arrow" aria-hidden="true">→</div>
-      <article class="pipeline-step"><span>02</span><h3>Probe color changes</h3><p>Color-Difference Feature Extraction (CDFE) uses controlled color patches and normalized color responses.</p></article>
-      <div class="pipeline-arrow" aria-hidden="true">→</div>
-      <article class="pipeline-step"><span>03</span><h3>Aggregate patches</h3><p>The Patch-Attention Aggregation Network (PAAN) aggregates patch-level representations with attention.</p></article>
-      <div class="pipeline-arrow" aria-hidden="true">→</div>
-      <article class="pipeline-step"><span>04</span><h3>Predict differences</h3><p>Estimate paired changes in PM₂.₅, PM₁₀, and AQI.</p></article>
-    </div>
-    <figure class="wide-figure method-figure">
-      <img src="assets/figure5-method.png" alt="Paper's CDFE method diagram showing corresponding image patches, controlled color probes, feature differences, meteorological inputs, and prediction">
-      <figcaption>Method overview reproduced from Figure 5 of the paper. Consult the paper for the full formulation and architecture details.</figcaption>
-    </figure>
-    <div class="equation-card">
-      <div class="equation">X<sub>A,B</sub> = F(I<sub>A</sub>) − F(I<sub>B</sub>)</div>
-      <p>Pairwise feature difference for corresponding observations A and B. The model predicts changes in the associated air-quality targets.</p>
-    </div>
-  </section>
-
-  <section class="section tinted" id="results">
-    <div class="section-heading"><span class="section-number">04</span><h2>Benchmark results</h2></div>
-    <p class="lead">The paper reports normalized-target MAE and RMSE for three PAAN evaluation settings.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Setting</th><th>Metric</th><th>ΔPM₂.₅</th><th>ΔPM₁₀</th><th>ΔAQI</th><th>Overall</th></tr></thead>
-        <tbody>
-          <tr><th rowspan="2">PAAN (Only)</th><td>MAE</td><td>0.0227</td><td>0.0284</td><td>0.0213</td><td><strong>0.0242</strong></td></tr>
-          <tr><td>RMSE</td><td>0.0297</td><td>0.0369</td><td>0.0292</td><td><strong>0.0321</strong></td></tr>
-          <tr><th rowspan="2">PAAN (Strict)</th><td>MAE</td><td>0.0450</td><td>0.0620</td><td>0.0445</td><td>0.0505</td></tr>
-          <tr><td>RMSE</td><td>0.0634</td><td>0.0797</td><td>0.0613</td><td>0.0686</td></tr>
-          <tr><th rowspan="2">PAAN (Cross-Location)</th><td>MAE</td><td>0.1209</td><td>0.1102</td><td>0.0923</td><td>0.1078</td></tr>
-          <tr><td>RMSE</td><td>0.1514</td><td>0.1389</td><td>0.1210</td><td>0.1377</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small-copy">The PAAN (Only) setting has the lowest reported overall errors. Error increases in the cross-location setting, highlighting the remaining domain-shift challenge. The paper states that targets are normalized to [0, 1]; these values should not be interpreted as errors in physical units.</p>
-    <div class="result-highlight"><div><span class="mini-label">PAAN (ONLY) · OVERALL MAE</span><strong>0.0242</strong></div><div><span class="mini-label">PAAN (CROSS-LOCATION) · OVERALL RMSE</span><strong>0.1377</strong></div></div>
-  </section>
-
   <section class="section" id="resources">
-    <div class="section-heading"><span class="section-number">05</span><h2>Resources</h2></div>
+    <div class="section-heading"><span class="section-number">03</span><h2>Resources</h2></div>
     <div class="resource-grid">
       <a class="resource-card" href="assets/PairAir_Camera_Ready.pdf" target="_blank" rel="noopener"><span class="resource-icon">PDF</span><strong>Paper</strong><span>Read the camera-ready manuscript</span><b>Open ↗</b></a>
       <div class="resource-card resource-pending"><span class="resource-icon">⌘</span><strong>Code</strong><span>Add the public code repository when released</span><b>Coming soon</b></div>
